@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:14:06 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/25 18:52:46 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/26 07:01:05 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	init_dda(t_ray *ray, t_player *player)
 	else
 	{
 		ray->y_step = 1;
-		ray->offset_y = (ray->pos_x + 1.0 - player->pos_y) * ray->delta_y;
+		ray->offset_y = (ray->pos_y + 1.0 - player->pos_y) * ray->delta_y;
 	}
 }
 //advances the ray square by square until wall hit.
@@ -56,7 +56,7 @@ void	dda_loop(t_game *game, t_ray *ray)
 	int	wall_hit;
 
 	wall_hit = 0;
-	while(!wall_hit)
+	while(wall_hit == 0)
 	{
 		if(ray->offset_x < ray->offset_y)
 		{
@@ -70,6 +70,9 @@ void	dda_loop(t_game *game, t_ray *ray)
 			ray->pos_y += ray->y_step;
 			ray->side_hit = 1;
 		}
+		/*if (ray->pos_y < 0.25
+			|| ray->pos_x < 0.25)
+			break ;*/
 		if(game->map[ray->pos_y][ray->pos_x] == WALL_CHAR)
 			wall_hit = 1;
 		//maybe else if for leaving map just in case ?
@@ -82,19 +85,18 @@ void	calc_wall_height(t_ray *ray, t_player *player)
 		ray->hit_dist = ray->offset_x - ray->delta_x;
 	else
 		ray->hit_dist = ray->offset_y - ray->delta_y;
-	ft_printf("x: {%d %d} y: {%d %d}\n", ray->offset_x, ray->delta_x, ray->offset_y, ray->delta_y);
 	ray->wall_height = (int)(WINDOW_H / ray->hit_dist);
 	ray->wall_start = (WINDOW_H / 2) - (ray->wall_height / 2);
 	if (ray->wall_start < 0)
 		ray->wall_start = 0;
-	ray->wall_end = (WINDOW_H / 2) - (ray->wall_height / 2);
+	ray->wall_end = ray->wall_height / 2 + WINDOW_H / 2;
 	if (ray->wall_end >= WINDOW_H)
 		ray->wall_end = WINDOW_H - 1;
 	if (ray->side_hit == 0)
 		ray->wall_hit_point = player->pos_y + ray->hit_dist * ray->dir_y;
 	else
 		ray->wall_hit_point = player->pos_x + ray->hit_dist * ray->dir_x;
-	ray->wall_hit_point = floor(ray->wall_hit_point);
+	ray->wall_hit_point -= floor(ray->wall_hit_point);
 }
 
 int	raycast_screen(t_player *player, t_game *game)
@@ -113,17 +115,5 @@ int	raycast_screen(t_player *player, t_game *game)
 		update_frame_buffer(game, &game->rg, &ray, x);
 		x++;
 	}
-	/*int	i = 0;
-	int j = 0;
-	while (game->frame_buff[i])
-	{
-		while (game->frame_buff[i][j])
-		{
-			ft_printf("%d ", game->frame_buff[i][j]);
-			j++;
-		}
-		ft_printf("\n");
-		i++;
-	}*/
 	return (0);
 }

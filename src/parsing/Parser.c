@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 10:28:48 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/24 20:30:42 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/26 10:52:42 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,8 @@ int	parse_file(char *path, t_game *rtn)
 	}
 	parse_links(fd, rtn);
 	parse_rgb(fd, rtn);
+	rtn->f_hex = rbg_to_hex(rtn->f_color);
+	rtn->c_hex = rbg_to_hex(rtn->c_color);
 	line = get_next_line(fd);
 	while (ft_strlen(line) == 1 && line[0] == '\n')
 		line = realloc_line(line, fd);

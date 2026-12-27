@@ -1,14 +1,11 @@
-NO testimg.xpm
-EA testimg.xpm
-SO testimg.xpm
-WE testimg.xpm
+NO north.xpm
+EA east.xpm
+SO south.xpm
+WE west.xpm
 
-F 0,0,0
-
-
-C 127,127,127
-
+F 1,1,1
+C 184,184,184
      11111
-     10101
-     100N1
+     10001
+     100W1
      11111

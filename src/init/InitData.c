@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 17:23:02 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/25 18:44:13 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/26 23:08:41 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,8 +81,8 @@ void	init_game(t_game *game)
 	game->we_img = NULL;
 	game->so_img = NULL;
 	game->ea_img = NULL;
-	game->f_hex = 0;
-	game->c_hex = 0;
+	game->f_hex = 0x0;
+	game->c_hex = 0x0;
 	game->frame_buff = NULL;
 	game->f_color[0] = 0;
 	game->f_color[1] = 0;
@@ -93,4 +93,5 @@ void	init_game(t_game *game)
 	init_ray(&game->ray);
 	init_rg(&game->rg);
 	init_player(&game->player);
+	game->last_ts = 0;
 }

@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 05:32:47 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/24 20:30:31 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/26 07:54:54 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,4 +28,8 @@ char	**char_2d_dup(char **array)
 	}
 	rtn[i] = NULL;
 	return (rtn);
+}
+unsigned long	rbg_to_hex(int	*tab)
+{
+	return (((tab[0] & 0xff) << 16) + ((tab[1] & 0xff) << 8) + (tab[2] & 0xff));
 }

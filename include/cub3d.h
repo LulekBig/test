@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 15:46:58 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/25 18:42:03 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/27 02:22:19 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,9 @@
 # include <fcntl.h> 
 # include <errno.h>
 # include <stdio.h>
+# include <sys/time.h>
+# include <X11/keysym.h>
+# include <X11/X.h>
 
 # include "../libft/libft.h"
 # include "../mlx_linux/mlx.h"
@@ -43,10 +46,13 @@
 # define F_ID "F"
 # define C_ID "C"
 
-# define WALL_SIZE 256
+# define WALL_SIZE 64
 
 # define WINDOW_W 1280
 # define WINDOW_H 720
+
+# define TURN_SPEED 1
+# define MOVE_SPEED 1
 
 # define ERR "Error"
 # define ERR_SEPARATOR ": "
@@ -97,7 +103,7 @@ typedef struct s_ray
 	double	hit_dist;
 	int		x_step;
 	int		y_step;
-	int		screen_pos;
+	double	screen_pos;
 	int		side_hit;
 	int		wall_height;
 	int		wall_start;
@@ -116,7 +122,7 @@ typedef struct s_img
 
 typedef struct s_rg
 {
-	char	*data;
+	int		*data;
 	int		bpp;
 	int		ls;
 	int		endian;
@@ -129,75 +135,87 @@ typedef struct s_rg
 
 typedef struct s_game
 {
-	void		*mlx;
-	void		*window;
-	char		**map;
-	char		*no_path;
-	char		*so_path;
-	char		*we_path;
-	char		*ea_path;
-	void		*no_img;
-	void		*so_img;
-	void		*we_img;
-	void		*ea_img;
-	int			f_color[3];
-	int			c_color[3];
-	int			f_hex;
-	int			c_hex;
-	int			**frame_buff;
-	t_ray		ray;
-	t_rg		rg;
-	t_player	player;
+	void			*mlx;
+	void			*window;
+	char			**map;
+	char			*no_path;
+	char			*so_path;
+	char			*we_path;
+	char			*ea_path;
+	void			*no_img;
+	void			*so_img;
+	void			*we_img;
+	void			*ea_img;
+	int				f_color[3];
+	int				c_color[3];
+	unsigned long	f_hex;
+	unsigned long	c_hex;
+	int				**frame_buff;
+	t_ray			ray;
+	t_rg			rg;
+	t_player		player;
+	long long		last_ts;
 }	t_game;
 
 //----- init func -----
-void	init_empty_img(t_game *game, t_img *img, int w, int h);
-void	init_mlx(t_game *game);
-void	init_ray(t_ray *ray);
-void	init_window(t_game *game);
-void	init_game(t_game *game);
-void	place_player(t_game *game, t_player *player);
+void			init_empty_img(t_game *game, t_img *img, int w, int h);
+void			init_mlx(t_game *game);
+void			init_ray(t_ray *ray);
+void			init_window(t_game *game);
+void			init_game(t_game *game);
+void			place_player(t_game *game, t_player *player);
+unsigned long	rbg_to_hex(int *tab);
 
 // ----- util functions -----
-size_t	char_2d_nullterm_len(char **c);
-char	*realloc_line(char *line, int fd);
-t_game	*new_game(void);
-void	dbg_print_game(t_game *game);
-int		is_map_char(char c);
-
-char	**char_2d_dup(char **array);
+size_t			char_2d_nullterm_len(char **c);
+char			*realloc_line(char *line, int fd);
+t_game			*new_game(void);
+void			dbg_print_game(t_game *game);
+int				is_map_char(char c);
+char			**char_2d_dup(char **array);
+long long		get_microseconds(void);
 
 // ----- error functions -----
-int		print_error_generic(char *prefix);
-void	print_error_custom(char *error);
-int		print_syntax_error(int i, int line);
+int				print_error_generic(char *prefix);
+void			print_error_custom(char *error);
+int				print_syntax_error(int i, int line);
 
 // ----- cleanup functions -----
-void	free_2d_char_nullterm(char **c);
-void	free_2d_ptr(void **ptr);
-void	exhaust_fd(int fd);
-void	del_game(t_game *game);
+void			free_2d_char_nullterm(char **c);
+void			free_2d_ptr(void **ptr);
+void			exhaust_fd(int fd);
+void			del_game(t_game *game);
 
 // ----- syntax functions -----
-int		params_syntax_check(int index, char *line);
-int		map_syntax_check(char *line, int fd);
-int		file_syntax_valid(char *path);
+int				params_syntax_check(int index, char *line);
+int				map_syntax_check(char *line, int fd);
+int				file_syntax_valid(char *path);
 
 // ----- data validation functions -----
-int		verify_images(t_game *game);
-int		data_valid(t_game *game);
+int				verify_images(t_game *game);
+int				data_valid(t_game *game);
 
 // ----- parsing -----
-void	parse_links(int fd, t_game *game);
-void	parse_rgb(int fd, t_game *game);
-int		parse_file(char *path, t_game *rtn);
+void			parse_links(int fd, t_game *game);
+void			parse_rgb(int fd, t_game *game);
+int				parse_file(char *path, t_game *rtn);
 
 int		read_file(char *path, t_game *rtn);
 
 // ----- Raycasting/Render -----
-void	new_ray(t_ray *ray);
-int		raycast_screen(t_player *player, t_game *game);
-void	update_frame_buffer(t_game *game, t_rg *rg, t_ray *ray, int x);
-void	render_raycast(t_game *game);
+void			new_ray(t_ray *ray);
+int				raycast_screen(t_player *player, t_game *game);
+void			update_frame_buffer(t_game *game, t_rg *rg, t_ray *ray, int x);
+void			render_raycast(t_game *game);
+
+// ----- movement functions -----
+int 			rotate_player(t_game *game, double dir, float delta);
+void			validate_move(t_game *game, double new_x, double new_y);
+void			input_handler(t_game *game);
+
+// ----- game loop functions -----
+void			move_player(t_game *game, long long delta);
+int				engine_loop(t_game *game);
+
 
 #endif

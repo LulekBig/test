@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 13:03:33 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/24 21:00:50 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/25 19:23:57 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ void	place_player(t_game *game, t_player *player)
 				player->pos_x = j + 0.5;
 				player->pos_y = i + 0.5;
 				game->map[i][j] = FLOOR_CHAR;
+				orientante_ns(player);
 				orientante_ew(player);
 				return ;
 			}

@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 07:34:29 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/25 18:50:06 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:34:18 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,16 @@ void	setup_rendergroup(t_game *game, t_ray *ray, t_rg *rg)
 	if (ray->side_hit == 0)
 	{
 		if (ray->dir_x < 0)
-			rg->data = mlx_get_data_addr(game->we_img, &rg->bpp, &rg->ls, &rg->endian);
+			rg->data = (int *)mlx_get_data_addr(game->we_img, &rg->bpp, &rg->ls, &rg->endian);
 		else
-			rg->data = mlx_get_data_addr(game->ea_img, &rg->bpp, &rg->ls, &rg->endian);
+			rg->data = (int *)mlx_get_data_addr(game->ea_img, &rg->bpp, &rg->ls, &rg->endian);
 	}
 	else
 	{
 		if (ray->dir_y > 0)
-			rg->data = mlx_get_data_addr(game->so_img, &rg->bpp, &rg->ls, &rg->endian);
+			rg->data = (int *)mlx_get_data_addr(game->so_img, &rg->bpp, &rg->ls, &rg->endian);
 		else
-			rg->data = mlx_get_data_addr(game->no_img, &rg->bpp, &rg->ls, &rg->endian);
+			rg->data = (int *)mlx_get_data_addr(game->no_img, &rg->bpp, &rg->ls, &rg->endian);
 	}
 }
 
@@ -62,16 +62,13 @@ void	update_frame_buffer(t_game *game, t_rg *rg, t_ray *ray, int x)
 	rg->step = 1.0 * WALL_SIZE / ray->wall_height;
 	rg->pos = (ray->wall_start - WINDOW_H / 2 + ray->wall_height / 2) * rg->step;
 	y = ray->wall_start;
-	//ft_printf("%d %d %d\n", ray->wall_start, ray->wall_end, ray->wall_height);
 	while (y < ray->wall_end)
 	{
 		
 		rg->y = (int)rg->pos & (WALL_SIZE - 1);
 		rg->pos += rg->step;
 		color = rg->data[WALL_SIZE * rg->y + rg->x];
-		ft_printf("%d\n", color);
-		if (color > 0)
-			game->frame_buff[y][x] = color;
+		game->frame_buff[y][x] = color;
 		y++;
 	}
 }

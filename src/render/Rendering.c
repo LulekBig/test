@@ -6,11 +6,30 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 10:15:54 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/25 18:25:35 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:32:26 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
+
+
+void	set_frame_buff(int	**buff)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < WINDOW_H)
+	{
+		j = 0;
+		while (j < WINDOW_W)
+		{
+			buff[i][j] = -1;
+			j++;
+		}
+		i++;
+	}
+}
 
 void	set_pixel_color(t_img *img, int x, int y, int color)
 {
@@ -22,6 +41,7 @@ void	set_pixel_color(t_img *img, int x, int y, int color)
 void	init_buffer(t_game *game)
 {
 	int	i;
+	
 	if (game->frame_buff)
 		free_2d_ptr((void**)game->frame_buff);
 	game->frame_buff = ft_calloc(WINDOW_H + 1, sizeof(int *));
@@ -35,16 +55,17 @@ void	init_buffer(t_game *game)
 			return ; //exit
 		i++;
 	}
+	set_frame_buff(game->frame_buff);
 }
 
 void	fill_frame_px(t_game *game, t_img *img, int x, int y)
 {
-	if (game->frame_buff[y][x] > 0)
+	if (game->frame_buff[y][x] != -1)
 		set_pixel_color(img, x, y, game->frame_buff[y][x]);
 	else if (y < WINDOW_H / 2)
 		set_pixel_color(img, x, y, game->c_hex);
-	else
-		set_pixel_color(img, x, y, game->c_hex);
+	else if (y < WINDOW_H - 1)
+		set_pixel_color(img, x, y, game->f_hex);
 }
 
 void	render_frame(t_game *game)

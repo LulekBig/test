@@ -4,7 +4,11 @@ RM = rm -f
 FLAGS = -Wall -Wextra -Werror
 OBJDIR = obj
 
-SRCS =	src/parsing/Cleanup.c \
+SRCS =	src/init/InitData.c \
+		src/init/InitImg.c \
+		src/init/InitPlayer.c \
+		src/init/InitMlx.c \
+		src/parsing/Cleanup.c \
 		src/parsing/Error.c \
 		src/parsing/Parser.c \
 		src/parsing/Parser_Utils.c \
@@ -15,14 +19,16 @@ SRCS =	src/parsing/Cleanup.c \
 		src/parsing/SyntaxChecks.c \
 		src/parsing/DataUtils.c \
 		src/parsing/Utils.c \
-		src/init/InitData.c \
-		src/init/InitImg.c \
-		src/init/InitPlayer.c \
-		src/init/InitMlx.c \
+		src/playermove/InputHandle.c \
+		src/playermove/MovePlayer.c \
+		src/playermove/PlayerMoveValid.c \
+		src/playermove/RotatePlayer.c \
 		src/render/Raycast.c \
 		src/render/Rendering.c \
 		src/render/RenderSetup.c \
 		src/render/Texturing.c \
+		src/Engine.c \
+		src/Time.c \
 		src/main.c
 
 OBJS = $(addprefix $(OBJDIR)/, $(SRCS:.c=.o))
