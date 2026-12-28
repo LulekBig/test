@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:37:09 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/27 02:22:58 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/27 02:28:37 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,6 @@ int	main(int ac, char **av)
 	init_window(&game);
 	render_raycast(&game);
 	input_handler(&game);
-	//mlx_loop_hook(game.mlx, engine_loop, &game);
+	mlx_loop_hook(game.mlx, engine_loop, &game);
 	mlx_loop(game.mlx);
 }

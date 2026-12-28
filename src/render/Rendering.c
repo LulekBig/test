@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 10:15:54 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/26 11:32:26 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/27 23:14:32 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,25 +70,24 @@ void	fill_frame_px(t_game *game, t_img *img, int x, int y)
 
 void	render_frame(t_game *game)
 {
-	t_img	img;
 	int		x;
 	int		y;
 
-	img.img = NULL;
-	init_empty_img(game, &img, WINDOW_W, WINDOW_H);
+	game->frame.img = NULL;
+	init_empty_img(game, &game->frame, WINDOW_W, WINDOW_H);
 	y = 0;
 	while (y < WINDOW_H)
 	{
 		x = 0;
 		while (x < WINDOW_W)
 		{
-			fill_frame_px(game, &img, x, y);
+			fill_frame_px(game, &game->frame, x, y);
 			x++;
 		}
 		y++;
 	}
-	mlx_put_image_to_window(game->mlx, game->window, img.img, 0, 0);
-	mlx_destroy_image(game->mlx, img.img);
+	mlx_put_image_to_window(game->mlx, game->window, game->frame.img, 0, 0);
+	mlx_destroy_image(game->mlx, game->frame.img);
 }
 
 void	render_raycast(t_game *game)
@@ -98,4 +97,3 @@ void	render_raycast(t_game *game)
 	raycast_screen(&game->player, game);
 	render_frame(game);
 }
-

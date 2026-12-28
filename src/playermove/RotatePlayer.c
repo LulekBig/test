@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 14:50:58 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/27 02:20:30 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/27 23:11:17 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ int	rotate_cam(t_game *game, double step)
 	p->plane_y = tmp * sin(step) + p->plane_y * cos(step);
 	return (0);
 }
-int rotate_player(t_game *game, double dir, float delta)
+int	rotate_player(t_game *game, double dir, float delta)
 {
-	double step;
+	double	step;
 
 	step = TURN_SPEED * dir * delta;
 	return (rotate_cam(game, step));

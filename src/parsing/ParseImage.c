@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 07:41:57 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/24 20:31:25 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/27 22:48:34 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,9 @@ int	parse_img(char *path, void **rtn, t_game *game)
 	read_x = 0;
 	read_y = 0;
 	if (!ft_endswith(path, ".xpm"))
-	{
 		return (0);
-	}
 	*rtn = mlx_xpm_file_to_image(game->mlx, path, &read_x, &read_y);
-	if (!*rtn)
+	if (!rtn)
 	{
 		print_error_generic("opening image texture");
 		return (0);

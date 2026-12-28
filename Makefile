@@ -1,10 +1,11 @@
 NAME = cub3d
 CC = cc
 RM = rm -f
-FLAGS = -Wall -Wextra -Werror
+FLAGS = -Wall -Wextra -Werror -std=c99
 OBJDIR = obj
 
-SRCS =	src/init/InitData.c \
+SRCS =	src/exit/Clean.c \
+		src/init/InitData.c \
 		src/init/InitImg.c \
 		src/init/InitPlayer.c \
 		src/init/InitMlx.c \

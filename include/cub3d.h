@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 15:46:58 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/27 02:22:19 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/27 22:58:31 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,11 +48,12 @@
 
 # define WALL_SIZE 64
 
-# define WINDOW_W 1280
-# define WINDOW_H 720
+# define WINDOW_W 1600
+# define WINDOW_H 1200
 
 # define TURN_SPEED 1
 # define MOVE_SPEED 1
+# define PLAYER_R 0.15
 
 # define ERR "Error"
 # define ERR_SEPARATOR ": "
@@ -73,7 +74,7 @@ unknown symbols"
 areas."
 # define ERR_MAP_PLAYER "player starting location missing or duplicated."
 # define ERR_TEXTURE_SIZE "provided texture has incorrect dimensions."
-# define ERR_FILE_TYPE "only .ber files are accepted."
+# define ERR_FILE_TYPE "only .cub files are accepted."
 
 typedef struct s_player
 {
@@ -155,6 +156,7 @@ typedef struct s_game
 	t_rg			rg;
 	t_player		player;
 	long long		last_ts;
+	t_img			frame;
 }	t_game;
 
 //----- init func -----
@@ -214,8 +216,11 @@ void			validate_move(t_game *game, double new_x, double new_y);
 void			input_handler(t_game *game);
 
 // ----- game loop functions -----
-void			move_player(t_game *game, long long delta);
+void			move_player(t_game *game, double delta);
 int				engine_loop(t_game *game);
+
+// ----- cleanup functions -----
+void			clean_and_exit(t_game *game, int code);
 
 
 #endif

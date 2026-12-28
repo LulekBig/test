@@ -6,7 +6,7 @@
 /*   By: damarcin <damarcin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 17:23:02 by damarcin          #+#    #+#             */
-/*   Updated: 2026/12/26 23:08:41 by damarcin         ###   ########.fr       */
+/*   Updated: 2026/12/27 21:33:45 by damarcin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,14 @@ void	init_player(t_player *player)
 	player->rotate = 0;
 	player->moved = 0;
 }
+void	init_img(t_img *img)
+{
+	img->img = NULL;
+	img->addr = NULL;
+	img->bpp = 0;
+	img->line_size = 0;
+	img->endian = 0;
+}
 void	init_game(t_game *game)
 {
 	game->mlx = NULL;
@@ -94,4 +102,5 @@ void	init_game(t_game *game)
 	init_rg(&game->rg);
 	init_player(&game->player);
 	game->last_ts = 0;
+	init_img(&game->frame);
 }
